@@ -2,11 +2,13 @@
 #include <fstream>
 #include <string>
 
-using String = std::string;
+using namespace std;
+
+using String = string;
 const int NODE_SIZE = 11;
 
-bool readNode(std::fstream& file, int index, int node[]);
-bool writeNode(std::fstream& file, int index, const int node[]);
+bool readNode(fstream& file, int index, int node[]);
+bool writeNode(fstream& file, int index, const int node[]);
 
-int allocateNode(std::fstream& file);          
-void freeNode(std::fstream& file, int index);
+int allocateNode(fstream& file);
+void freeNode(fstream& file, int index);
