@@ -1,15 +1,23 @@
-﻿#ifndef INDEX_NODE_H
-#define INDEX_NODE_H
+﻿#pragma once
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <vector>
+using namespace std;
+using String = string;
 
-const int NODE_FIELD_COUNT = 11;
-const int MAX_KEYS = 5;
+const int M = 5;
+const int NODE_INTS = 1 + 2 * M;
+const int ROOT = 1;
 
-const int EMPTY_VALUE = -1;
-const int LEAF_NODE = 0;
-const int INTERNAL_NODE = 1;
-
-struct IndexNode {
-    int fields[NODE_FIELD_COUNT];
+struct Node {
+    int d[NODE_INTS];
+    Node() { clear(); }
+    void clear() { for (int i = 0; i < NODE_INTS; i++) d[i] = -1; }
+    int& flag() { return d[0]; }
+    int& nextFree() { return d[1]; }
+    int& key(int i) { return d[1 + 2 * i]; }
+    int& ref(int i) { return d[2 + 2 * i]; }
+    int count() { int n = 0; while (n < M && key(n) != -1) n++; return n; }
+    int maxKey() { return key(count() - 1); }
 };
-
-#endif

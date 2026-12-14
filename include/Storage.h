@@ -1,20 +1,12 @@
-﻿#ifndef STORAGE_H
-#define STORAGE_H
-
+﻿#pragma once
+#include <iostream>
 #include <fstream>
-#include "IndexNode.h"
-
-bool readNode(std::fstream& file,
-              int nodeIndex,
-              IndexNode& node);
-
-bool writeNode(std::fstream& file,
-               int nodeIndex,
-               const IndexNode& node);
+#include <string>
+#include <vector>
+using namespace std;
+using String = string;
+bool readNode(std::fstream& file, int index, Node& node);
+bool writeNode(std::fstream& file, int index, const Node& node);
 
 int allocateNode(std::fstream& file);
-
-void releaseNode(std::fstream& file,
-                 int nodeIndex);
-
-#endif
+void freeNode(std::fstream& file, int index);
