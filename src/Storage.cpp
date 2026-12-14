@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include <fstream>
 #include <string>
-#include "Storage.h"
+#include "../include/Storage.h"
 using namespace std;
 
 bool readNode(std::fstream& file, int index, Node& node)
