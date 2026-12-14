@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include "../include/Storage.h"
+#include "../include/IndexNode.h"
 using namespace std;
 
 bool readNode(std::fstream& file, int index, Node& node)
