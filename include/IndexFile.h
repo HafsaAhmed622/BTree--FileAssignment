@@ -3,16 +3,26 @@
 
 #include <string>
 
-void CreateIndexFileFile(const std::string& filename,
-                         int numberOfRecords);
+using namespace std;
 
-int InsertNewRecordAtIndex(const std::string& filename,
-                           int Key,
-                           int ByteOffset);
+void CreateIndexFileFile(const string& filename, int numberOfRecords);
 
-void DisplayIndexFileContent(const std::string& filename);
+int InsertNewRecordAtIndex(const string& filename, int Key, int ByteOffset);
 
-int SearchARecord(const std::string& filename,
-                  int RecordID);
+void DisplayIndexFileContent(const string& filename);
+
+int SearchARecord(const string& filename, int RecordID);
+
+bool insertIntoLeaf(IndexNode& node, int key, int byteOffset);
+
+bool splitLeaf(
+    const IndexNode& oldNode,
+    int key,
+    int byteOffset,
+    IndexNode& leftNode,
+    IndexNode& rightNode,
+    int& leftMaxKey,
+    int& rightMaxKey
+);
 
 #endif

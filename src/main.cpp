@@ -1,8 +1,10 @@
 ﻿#include <iostream>
 
+using namespace std;
+
 int main()
 {
-    std::cout << "Modified B-Tree Assignment" << std::endl;
+    cout << "Modified B-Tree Assignment" << std::endl;
 
     return 0;
 }
