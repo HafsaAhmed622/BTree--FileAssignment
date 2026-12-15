@@ -5,8 +5,6 @@ using namespace std;
 
 int chooseChildPos(Node& node, int target) {
     int count = node.count();
-    if (count == 0)
-        return -1;
 
     for (int i = 0; i < count; i++) {
         if (target <= node.key(i))
