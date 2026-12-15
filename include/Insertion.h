@@ -1,18 +1,14 @@
-#ifndef INSERTION_H
-#define INSERTION_H
-
+#pragma once
 #include "IndexNode.h"
 
-bool insertIntoLeaf(IndexNode& node, int key, int byteOffset);
+bool insertIntoLeaf(Node& node, int key, int byteOffset);
 
 bool splitLeaf(
-    const IndexNode& oldNode,
+    const Node& oldNode,
     int key,
     int byteOffset,
-    IndexNode& leftNode,
-    IndexNode& rightNode,
+    Node& leftNode,
+    Node& rightNode,
     int& leftMaxKey,
     int& rightMaxKey
 );
-
-#endif

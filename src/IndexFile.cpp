@@ -1,29 +1,32 @@
 ﻿#include "../include/IndexFile.h"
-
+#include "../include/Storage.h"
 #include <iostream>
-
-#include "Storage.h"
 
 using namespace std;
 
-void CreateIndexFileFile(const string &filename, int numberOfRecords) {
-    fstream file(filename, ios::trunc | ios::binary | ios::out);
+void CreateIndexFileFile(const string& filename, int numberOfRecords) {
+    fstream file(filename, ios::out | ios::binary | ios::trunc);
     if (!file) {
         cout << "Error opening file " << filename << endl;
+        return;
     }
     for (int i = 0; i < numberOfRecords; i++) {
         Node node;
-        if (i < numberOfRecords - 1) {
-            node.nextFree()=i+1;
-            writeNode(file, i, node);
-        }
+        if (i < numberOfRecords - 1)
+            node.nextFree() = i + 1;
+        else
+            node.nextFree() = -1;
+
+        writeNode(file, i, node);
     }
+    file.close();
 }
 
 void DisplayIndexFileContent(const string &filename) {
-    fstream file(filename, ios::trunc | ios::binary | ios::out);
+    fstream file(filename, ios::binary | ios::in);
     if (!file) {
         cout << "Error opening file " << filename << endl;
+        return;
     }
     Node node;
     for (int i = 0; readNode(file ,i ,node); i++) {

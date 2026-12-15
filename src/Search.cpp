@@ -1,25 +1,26 @@
-﻿#include "Storage.h"
+﻿#include "../include/Storage.h"
 #include "../include/IndexFile.h"
 
 using namespace std;
 
-
 int chooseChildPos(Node& node, int target) {
-   int count = node.count();
-   for (int i = 0; i < count; i++) {
-      if (target<=node.key(i)) {
-         return i;
-      }
-      return count-1;
-   }
+    int count = node.count();
+    if (count == 0)
+        return -1;
 
+    for (int i = 0; i < count; i++) {
+        if (target <= node.key(i))
+            return i;
+    }
+    return count - 1;
 }
+
 bool findLeaf(fstream& f, int target, vector<int>& path) {
-    path.clear();
+   path.clear();
    int current=1;
    Node node;
    while (true) {
-      if (!readNode(f, &node, current)) {
+      if (!readNode(f, current, node)) {
          return false;
       }
       if (node.flag()==-1) {
@@ -43,7 +44,7 @@ int SearchARecord(const string& filename, int RecordID) {
       return -1;
    }
    Node node;
-   if (!readNode(file, &node, RecordID)) {
+   if (!readNode(file, path.back(), node)) {
       return -1;
    }
 

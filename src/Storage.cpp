@@ -1,8 +1,7 @@
 ﻿#pragma once
-#include <fstream>
-#include <string>
 #include "../include/Storage.h"
 #include "../include/IndexNode.h"
+#include <fstream>
 using namespace std;
 
 bool readNode(std::fstream& file, int index, Node& node)
@@ -38,8 +37,7 @@ int allocateNode(std::fstream& file)
 	return index;
 }
 
-void freeNode(std::fstream& file, int index)
-{
+void freeNode(std::fstream& file, int index) {
 	Node head;
 	if (!readNode(file, 0, head)) return;
 	Node node;
