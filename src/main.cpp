@@ -9,8 +9,8 @@ struct Op {
     int offset;
 };
 
-static void runPdfExample() {
-    const string fname = "pdf_test.dat";
+static void runExample() {
+    const string fname = "test.dat";
     CreateIndexFileFile(fname, 10);
 
     vector<Op> ops = {
@@ -46,7 +46,7 @@ static void runPdfExample() {
         cout << "WRONG search for 20" << endl;
         bad++;
     }
-    cout << (bad == 0 ? "PDF example: PASSED" : "PDF example: FAILED") << endl;
+    cout << (bad == 0 ? "Example: PASSED" : "Example: FAILED") << endl;
 }
 
 static void printMenu() {
@@ -54,7 +54,7 @@ static void printMenu() {
          << "\n2. Insert record"
          << "\n3. Search record"
          << "\n4. Display index file"
-         << "\n5. Run PDF example"
+         << "\n5. Run test example"
          << "\n0. Exit"
          << "\nEnter A Choice: ";
 }
@@ -105,7 +105,7 @@ int main() {
             DisplayIndexFileContent(filename);
         }
         else if (choice == 5) {
-            runPdfExample();
+            runExample();
         }
         else {
             cout << "Unknown choice" << endl;
