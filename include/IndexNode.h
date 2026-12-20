@@ -26,5 +26,8 @@ struct Node {
     int ref(int i) const { return d[2 + 2 * i]; }
 
     int count() const { int n = 0; while (n < M && key(n) != -1) n++; return n; }
-    int maxKey() const { return key(count() - 1); }
+    int maxKey() const {
+        int c = count();
+        if (c == 0) return -1;
+        return key(c-1); }
 };

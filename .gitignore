@@ -9,3 +9,6 @@ Debug/
 Release/
 .vs/
 *.cmake
+
+cmake-build-*/
+*.dat
