@@ -1,5 +1,6 @@
 ﻿#include "../include/IndexFile.h"
 #include <iostream>
+#include <string>
 #include <vector>
 using namespace std;
 
@@ -8,8 +9,8 @@ struct Op {
     int offset;
 };
 
-static void ExampleTest() {
-    const string fname = "test.dat";
+static void runPdfExample() {
+    const string fname = "pdf_test.dat";
     CreateIndexFileFile(fname, 10);
 
     vector<Op> ops = {
@@ -31,7 +32,7 @@ static void ExampleTest() {
             cout << "INSERT FAILED: " << op.key << endl;
     }
 
-    cout << "Index File " << endl;
+    cout << "--- index file ---" << endl;
     DisplayIndexFileContent(fname);
 
     int bad = 0;
@@ -45,11 +46,70 @@ static void ExampleTest() {
         cout << "WRONG search for 20" << endl;
         bad++;
     }
-    cout << (bad == 0 ? "Example: PASSED" : "Example: FAILED") << endl;
+    cout << (bad == 0 ? "PDF example: PASSED" : "PDF example: FAILED") << endl;
+}
+
+static void printMenu() {
+    cout << "\n1. Create index file"
+         << "\n2. Insert record"
+         << "\n3. Search record"
+         << "\n4. Display index file"
+         << "\n5. Run PDF example"
+         << "\n0. Exit"
+         << "\nEnter A Choice: ";
 }
 
 int main() {
-    cout << "Modified B-Tree Assignment" << std::endl;
-    ExampleTest();
+    cout << "Modified B-Tree Assignment" << endl;
+
+    string filename;
+    cout << "Enter index file name: ";
+    cin >> filename;
+
+    int choice = 0;
+    while (true) {
+        printMenu();
+        if (!(cin >> choice) || choice == 0)
+            break;
+
+        if (choice == 1) {
+            int numberOfRecords;
+            cout << "Number of records: ";
+            cin >> numberOfRecords;
+            CreateIndexFileFile(filename, numberOfRecords);
+            cout << "File created" << endl;
+        }
+        else if (choice == 2) {
+            int key, offset;
+            cout << "Key: ";
+            cin >> key;
+            cout << "Byte offset: ";
+            cin >> offset;
+            int node = InsertNewRecordAtIndex(filename, key, offset);
+            if (node == -1)
+                cout << "Insert failed (duplicate key, full file, or missing file)" << endl;
+            else
+                cout << "Inserted into node " << node << endl;
+        }
+        else if (choice == 3) {
+            int key;
+            cout << "Key: ";
+            cin >> key;
+            int offset = SearchARecord(filename, key);
+            if (offset == -1)
+                cout << "Not found" << endl;
+            else
+                cout << "Byte offset: " << offset << endl;
+        }
+        else if (choice == 4) {
+            DisplayIndexFileContent(filename);
+        }
+        else if (choice == 5) {
+            runPdfExample();
+        }
+        else {
+            cout << "Unknown choice" << endl;
+        }
+    }
     return 0;
 }
