@@ -6,6 +6,7 @@ using namespace std;
 
 bool readNode(std::fstream& file, int index, Node& node)
 {
+	file.clear();
 	file.seekg(index * sizeof(node.d), ios::beg);
 	file.read(reinterpret_cast<char*>(node.d),  sizeof(node.d));
 	return file.good();
@@ -13,7 +14,8 @@ bool readNode(std::fstream& file, int index, Node& node)
 
 bool writeNode(std::fstream& file, int index, const Node& node)
 {
-	file.seekp(index * sizeof(node.d), ios::beg);
+	file.clear();
+    file.seekp(index * sizeof(node.d), ios::beg);
 	file.write(reinterpret_cast<const char*>(node.d), sizeof(node.d));
 	return file.good();
 }
