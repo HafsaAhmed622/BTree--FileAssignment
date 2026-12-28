@@ -39,8 +39,8 @@ bool insertIntoLeaf(Node& node, int key, int byteOffset) {
 	// MANUAL TRACE:
     // 3 7 10 -1 -1 
 	// count = 3, position = 2
-	// i = 3, i > 2   node.fields[1 + (2 * 3)] = node.fields[1 + (2 * 2)] -> 3 7 10 10 -1
-	//                node.fields[2 + (2 * 3)] = node.fields[2 + (2 * 2)] --> for the offset
+	// i = 3, i > 2   node.key(i) = node.key(i - 1) -> 3 7 10 10 -1
+	//                node.ref(i) = node.ref(i - 1) --> for the offset
 	// i = 2, i > 2   false, exit loop (the position is ready to insert the new key and offset)
    
     node.key(position) = key;
