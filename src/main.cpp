@@ -1,4 +1,5 @@
 ﻿#include "../include/IndexFile.h"
+#include <cstdlib>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -59,6 +60,17 @@ static void printMenu() {
          << "\nEnter A Choice: ";
 }
 
+static int readInt() {
+    int value;
+    while (!(cin >> value)) {
+        if (cin.eof()) exit(0);
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Please enter a whole number: ";
+    }
+    return value;
+}
+
 int main() {
     cout << "Modified B-Tree Assignment" << endl;
 
@@ -66,35 +78,32 @@ int main() {
     cout << "Enter index file name: ";
     cin >> filename;
 
-    int choice = 0;
     while (true) {
         printMenu();
-        if (!(cin >> choice) || choice == 0)
+        int choice = readInt();
+        if (choice == 0)
             break;
 
         if (choice == 1) {
-            int numberOfRecords;
             cout << "Number of records: ";
-            cin >> numberOfRecords;
+            int numberOfRecords = readInt();
             CreateIndexFileFile(filename, numberOfRecords);
             cout << "File created" << endl;
         }
         else if (choice == 2) {
-            int key, offset;
             cout << "Key: ";
-            cin >> key;
+            int key = readInt();
             cout << "Byte offset: ";
-            cin >> offset;
+            int offset = readInt();
             int node = InsertNewRecordAtIndex(filename, key, offset);
             if (node == -1)
-                cout << "Insert failed (duplicate key, full file, or missing file)" << endl;
+                cout << "Insert failed" << endl;
             else
                 cout << "Inserted into node " << node << endl;
         }
         else if (choice == 3) {
-            int key;
             cout << "Key: ";
-            cin >> key;
+            int key = readInt();
             int offset = SearchARecord(filename, key);
             if (offset == -1)
                 cout << "Not found" << endl;

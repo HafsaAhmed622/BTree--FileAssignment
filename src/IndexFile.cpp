@@ -41,6 +41,7 @@ void DisplayIndexFileContent(const string &filename) {
 }
 
 int InsertNewRecordAtIndex(const string& filename, int Key, int ByteOffset) {
+    if (Key == -1 || ByteOffset < 0) return -1;
     fstream file(filename, ios::in | ios::out | ios::binary);
     if (!file) return -1;
 
